@@ -126,18 +126,17 @@ Verity is a **new, separate product** built from 1 December 2026 for this hackat
 
 ## Demo video
 
-A public ≤3-minute demo video will be linked here before submission. Storyboard:
+- **2m17s Walkthrough Video (1280×720 WebM, captioned)**: [https://github.com/adityawirawan002/verity-coingecko-agent/releases/download/v1.0.0/verity-demo.webm](https://github.com/adityawirawan002/verity-coingecko-agent/releases/download/v1.0.0/verity-demo.webm)
+- **GitHub Release (v1.0.0)**: [https://github.com/adityawirawan002/verity-coingecko-agent/releases/tag/v1.0.0](https://github.com/adityawirawan002/verity-coingecko-agent/releases/tag/v1.0.0)
+- **Live Edge Demo (deterministic offline fixtures)**: [https://verity-agent.moni-craft.workers.dev](https://verity-agent.moni-craft.workers.dev)
+- **Live Analyst Pro Mode (real CoinGecko Pro Onchain API + Solana RPC)**: [https://verity-agent.moni-craft.workers.dev/?mode=live](https://verity-agent.moni-craft.workers.dev/?mode=live)
 
-1. **0:00–0:25** — The problem: token research is unsourced screenshots and Telegram claims. Enter a Solana mint.
-2. **0:25–1:10** — Agent trace streams seven steps; each source card names its endpoint.
-3. **1:10–1:55** — Memo: price/market cap/FDV, pool depth, market-cap-to-liquidity, top-10 concentration bar, authority badges, peer-anchored bear/base/bull band, red flags.
-4. **1:55–2:25** — Click a number; the provenance inspector shows endpoint, `fetched_at`, slot, formula and parent records. Switch to a mint with a missing source and show the refusal.
-5. **2:25–2:50** — Wallet signs the policy receipt; verification succeeds; tampered hash fails. Scout ranks new pools.
-6. **2:50–3:00** — Live mode with a redacted key, one fresh CoinGecko call, repo and demo links.
-
-**Demo video link:** _to be added_
-
----
+### Storyboard (2:17 total)
+1. **0:00–0:15** — Landing desk (`Data powered by CoinGecko`), deterministic vs live mode banner, Solana mint input.
+2. **0:15–0:50** — Autonomous 7-step JUP diligence trace, deterministic memo SHA-256, clickable provenance inspector (`cg.fdv.usd`, `derived.pool_liquidity.usd` with 6 clickable parent pool records), and full 45-record source ledger.
+3. **0:50–1:20** — Liquidity-anchored peer valuation band (Bear / Base Peer Median / Bull vs FDV) and Solana on-chain risk signals (mint/freeze authority renounced, top-10 concentration bar, Solana slot provenance).
+4. **1:20–1:45** — Ed25519 wallet policy receipt verification (`VERIFIED` + `tamper_rejected: true`), unsigned Solana Memo transaction builder, and New Solana Pool Watchlist Scout.
+5. **1:45–2:17** — Zero-hallucination refusal proof on an unindexed mint (`INSUFFICIENT DATA`, `0/24` sourced, zero fabricated figures) followed by a second grounded BONK memo.
 
 ## Attribution
 
