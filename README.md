@@ -210,7 +210,10 @@ The suite covers: demo determinism and per-token hash uniqueness; no-network dem
 
 | | |
 | --- | --- |
+| Agent trace + memo | Provenance inspector |
+| --- | --- |
 | ![Agent trace and memo](screenshots/1-memo.png) | ![Provenance inspector](screenshots/2-provenance.png) |
+| Valuation band, risk and findings | Policy receipt + new-pool scout |
 | ![Valuation and findings](screenshots/3-valuation.png) | ![Policy receipt and scout](screenshots/4-policy-scout.png) |
 
 ---
