@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verity — grounded Solana token diligence</title>
+<meta name="description" content="Verity is an autonomous Solana token diligence agent. Every number in its memo carries a CoinGecko or Solana RPC citation and a provenance record.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#memo">Skip to memo</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h24L16 28 4 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 10h10l-5 8-5-8Z" fill="currentColor"/></svg>
+      <div>
+        <div class="wordmark">Verity</div>
+        <div class="wordmark-sub">Grounded token diligence</div>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <span class="pill" id="mode-pill" data-mode="demo"><span class="dot"></span><span id="mode-label">demo</span></span>
+      <a class="cg-badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer noopener">
+        <span class="cg-glyph">CG</span> Data powered by CoinGecko
+      </a>
+      <span class="health" id="health" title="checking server">·</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">Autonomous agent · Solana · CoinGecko onchain</p>
+    <h1>Every number<br>has a <em>paper trail.</em></h1>
+    <p class="lede">Give Verity a Solana mint. It reads CoinGecko market data, ranks Solana pools, pulls hourly candles, reads the mint account and largest holders on-chain — then writes a memo where <strong>each figure links to the exact endpoint, slot and timestamp that produced it.</strong> If a source is missing, the claim is refused, not guessed.</p>
+
+    <form class="runbar" id="run-form" autocomplete="off">
+      <label class="field">
+        <span class="field-label">Token mint</span>
+        <input id="mint" name="mint" spellcheck="false" placeholder="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" aria-describedby="mint-help">
+      </label>
+      <button class="run" type="submit" id="run-btn">
+        <span class="run-label">Run diligence</span>
+        <span class="run-arrow" aria-hidden="true">→</span>
+      </button>
+    </form>
+    <div class="runbar-foot">
+      <div class="presets" id="presets" aria-label="Demo presets"></div>
+      <p id="mint-help" class="micro">Demo mode is offline and deterministic: identical bytes and memo SHA-256 on every run.</p>
+    </div>
+  </section>
+
+  <section class="panel trace-panel" aria-labelledby="trace-title">
+    <div class="panel-head">
+      <h2 id="trace-title"><span class="num">01</span> Agent trace</h2>
+      <p class="panel-note" id="trace-note">Seven steps. No step is allowed to invent a value.</p>
+    </div>
+    <ol class="trace" id="trace">
+      <li class="trace-item idle"><span class="trace-dot"></span><span class="trace-label">Awaiting mint</span><span class="trace-detail">—</span></li>
+    </ol>
+  </section>
+
+  <section class="memo-wrap" id="memo" aria-labelledby="memo-title">
+    <div class="memo-main">
+      <div class="panel-head">
+        <h2 id="memo-title"><span class="num">02</span> Diligence memo</h2>
+        <p class="panel-note" id="memo-stamp">no memo yet</p>
+      </div>
+
+      <article class="memo" id="memo-body" aria-live="polite">
+        <div class="empty">
+          <div class="empty-rule"></div>
+          <p class="empty-title">Run the agent to open a memo.</p>
+          <p class="empty-copy">Try <button class="linklike" data-preset="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>, <button class="linklike" data-preset="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button> or <button class="linklike" data-preset="jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL">JTO</button>. Every figure that appears will be clickable, and every click opens its source record.</p>
+          <div class="empty-rule"></div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="inspector" id="inspector" aria-label="Provenance inspector" aria-live="polite">
+      <div class="inspector-head">
+        <h2><span class="num">03</span> Provenance</h2>
+        <span class="inspector-count" id="inspector-count">—</span>
+      </div>
+      <div class="inspector-body" id="inspector-body">
+        <p class="inspector-empty">Select any cited number in the memo. Its source record — endpoint, fetched_at, slot, formula and parent records — appears here.</p>
+      </div>
+      <div class="ledger-foot">
+        <button class="ghost" id="open-ledger">Open full ledger</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel ledger-panel" id="ledger-panel" hidden aria-labelledby="ledger-title">
+    <div class="panel-head">
+      <h2 id="ledger-title"><span class="num">04</span> Source ledger</h2>
+      <p class="panel-note">Immutable records. A numeric claim without one of these is rejected by <code>auditGrounded()</code>.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="ledger" id="ledger-table">
+        <thead><tr><th>record_id</th><th>value</th><th>unit</th><th>source</th><th>endpoint</th><th>fetched_at</th><th>slot / block</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="refusals" id="refusals" hidden>
+      <h3>Refused claims</h3>
+      <ul id="refusal-list"></ul>
+    </div>
+  </section>
+
+  <section class="panel scout-panel" aria-labelledby="scout-title">
+    <div class="panel-head">
+      <h2 id="scout-title"><span class="num">05</span> New pool scout</h2>
+      <p class="panel-note" id="scout-note">Ranks the newest Solana pools on depth, turnover, buy pressure and freshness — every input cited.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="scout" id="scout-table">
+        <thead><tr><th>#</th><th>Pool</th><th>DEX</th><th>Age</th><th>Liquidity</th><th>24h volume</th><th>Turnover</th><th>Buys / sells</th><th>Score</th></tr></thead>
+        <tbody><tr><td colspan="9" class="muted-cell">Scanning…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="policy-grid" aria-labelledby="policy-title">
+    <div class="panel policy-panel">
+      <div class="panel-head">
+        <h2 id="policy-title"><span class="num">06</span> Wallet policy receipt</h2>
+        <p class="panel-note">A real Ed25519 signature binds your wallet to this memo hash and risk profile. The server verifies; it never holds your key.</p>
+      </div>
+      <div class="policy-body">
+        <div class="policy-field">
+          <span class="field-label">Risk profile</span>
+          <div class="segmented" id="risk-profiles" role="radiogroup" aria-label="Risk profile">
+            <button type="button" role="radio" aria-checked="false" data-risk="conservative">Conservative</button>
+            <button type="button" role="radio" aria-checked="true" data-risk="balanced" class="is-on">Balanced</button>
+            <button type="button" role="radio" aria-checked="false" data-risk="aggressive">Aggressive</button>
+          </div>
+        </div>
+        <div class="policy-actions">
+          <button class="primary" id="connect-wallet">Connect Phantom / Solflare</button>
+          <button class="ghost" id="sign-receipt" disabled>Sign receipt</button>
+        </div>
+        <p class="wallet-line" id="wallet-line">No wallet connected. Phantom and Solflare are detected in the browser; no key ever leaves it.</p>
+        <pre class="receipt" id="receipt" hidden></pre>
+      </div>
+    </div>
+
+    <div class="panel demo-panel">
+      <div class="panel-head">
+        <h2><span class="num">07</span> Signature tester</h2>
+        <p class="panel-note">No wallet? The server mints an <strong>ephemeral</strong> Ed25519 key in memory, signs this memo's exact policy message, and verifies it through the same endpoint.</p>
+      </div>
+      <div class="policy-body">
+        <button class="ghost" id="demo-sign">Generate demo receipt</button>
+        <div class="receipt" id="demo-receipt" hidden></div>
+        <p class="micro">The ephemeral key is never written to disk and dies with the process. Tampering with the memo hash makes verification fail — the test suite proves it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel limits-panel">
+    <div class="panel-head">
+      <h2><span class="num">08</span> What this memo cannot tell you</h2>
+    </div>
+    <div class="limits">
+      <div>
+        <h3>Token accounts ≠ owners</h3>
+        <p><code>getTokenLargestAccounts</code> returns token accounts. One custodian can hold many, and one wallet can hold several. Concentration here is an upper bound on what a single entity might control, not proof of it.</p>
+      </div>
+      <div>
+        <h3>Pool liquidity ≠ market depth</h3>
+        <p>GeckoTerminal indexes AMM pools. CEX books, RFQ desks and off-chain market makers are invisible. A high market-cap-to-pool-liquidity ratio can mean thin on-chain depth <em>or</em> a token that trades elsewhere.</p>
+      </div>
+      <div>
+        <h3>Valuation is a model</h3>
+        <p>The band multiplies observed pool liquidity by peer multiples. Change the peer filter and the band moves. It is a lens on relative pricing, never a price target.</p>
+      </div>
+      <div>
+        <h3>Demo data is frozen</h3>
+        <p>Demo snapshots were captured from public endpoints on 2026-12-07 and frozen at 00:00Z; holder distributions are seeded demo data. Live mode cites real slots and timestamps, or says unavailable.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="wordmark small">Verity</span>
+      <p>Grounded Solana token diligence. Built for the Superteam Earn <em>Long Tail: AI Agents with CoinGecko Data</em> hackathon.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer noopener">CoinGecko API</a>
+      <a href="https://www.geckoterminal.com/" target="_blank" rel="noreferrer noopener">GeckoTerminal</a>
+      <a href="https://solana.com/" target="_blank" rel="noreferrer noopener">Solana</a>
+      <span>MIT</span>
+    </div>
+  </div>
+  <p class="disclaimer">Not financial advice. Verity reports cited data and model output; it does not execute trades, hold keys, or move funds. Data powered by CoinGecko. Demo figures are frozen snapshots, not live prices.</p>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "verity-coingecko-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Verity — grounded Solana token diligence agent powered by CoinGecko and Solana RPC.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "MODE=demo node src/server.mjs",
+    "memo": "MODE=demo node src/cli.mjs",
+    "test": "node --test test/verity.test.mjs"
+  }
+}

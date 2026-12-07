@@ -1,0 +1,1666 @@
+{
+  "_meta": {
+    "demo_snapshot": true,
+    "as_of": "2026-12-07T00:00:00Z",
+    "label": "VERITY DEMO SNAPSHOT \u2014 values captured from public CoinGecko / GeckoTerminal / Solana RPC shapes on 2026-12-07 and frozen at 00:00Z. Largest-account distributions are deterministic demo data, not live chain state.",
+    "seeded_random": 42,
+    "sources": [
+      "api.coingecko.com/api/v3",
+      "api.geckoterminal.com/api/v2",
+      "api.mainnet-beta.solana.com",
+      "peer comps: PYTH, RAY, WIF (same snapshot date)"
+    ],
+    "pool_timestamp_note": "Demo pool_created_at values are shifted to precede the frozen 00:00Z snapshot so ages are non-negative; ordering and relative spacing are preserved."
+  },
+  "tokens": {
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+      "identity": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "name": "Jupiter",
+        "symbol": "JUP",
+        "decimals": 6,
+        "coingecko_coin_id": "jupiter-exchange-solana",
+        "total_supply": "6861485377971785",
+        "normalized_total_supply": "6861485377.971785",
+        "price_usd": "0.213095",
+        "fdv_usd": "1462147079",
+        "market_cap_usd": "707340416",
+        "volume_usd": {
+          "h24": "54995561"
+        },
+        "total_reserve_usd": 3163167.89,
+        "total_volume_usd_h24": 6360714.68
+      },
+      "price": {
+        "usd": 0.213095,
+        "usd_market_cap": 707340416,
+        "usd_24h_vol": 54995561,
+        "usd_24h_change": 10.52972
+      },
+      "coin": {
+        "id": "jupiter-exchange-solana",
+        "symbol": "jup",
+        "name": "Jupiter",
+        "categories": [
+          "Decentralized Exchange (DEX)",
+          "Exchange-based Tokens",
+          "Decentralized Finance (DeFi)",
+          "Perpetuals",
+          "Solana Ecosystem",
+          "Launchpad",
+          "GMCI DeFi Index",
+          "Dex Aggregator",
+          "GMCI Index",
+          "Made in USA",
+          "Unichain Ecosystem"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 0.213095
+          },
+          "market_cap": {
+            "usd": 707340416
+          },
+          "fully_diluted_valuation": {
+            "usd": 1462147079
+          },
+          "total_volume": {
+            "usd": 54995561
+          },
+          "circulating_supply": 3319369204.37,
+          "total_supply": 6861485465.182749,
+          "price_change_percentage_24h": 10.52972,
+          "ath": {
+            "usd": 2
+          },
+          "ath_date": {
+            "usd": "2024-01-31T07:02:47.000Z"
+          },
+          "last_updated": "2026-12-07T09:19:46.000Z"
+        }
+      },
+      "pools": [
+        {
+          "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+          "name": "JUP / SOL",
+          "dex": "meteora",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2024-03-19T03:11:43Z",
+          "reserve_in_usd": 1464399.5725,
+          "volume_usd_h24": 1849462.93314261,
+          "price_change_h24": 9.41,
+          "base_token_price_usd": 0.2120228158
+        },
+        {
+          "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+          "name": "JUP / SOL",
+          "dex": "orca",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2026-05-01T00:00:03Z",
+          "reserve_in_usd": 432548.812,
+          "volume_usd_h24": 2470706.2834804,
+          "price_change_h24": 10.71,
+          "base_token_price_usd": 0.2133103407
+        },
+        {
+          "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+          "name": "JUP / USDC",
+          "dex": "zerofi",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2026-06-16T00:25:35Z",
+          "reserve_in_usd": 67757.1676,
+          "volume_usd_h24": 950668.548674587,
+          "price_change_h24": 10.74,
+          "base_token_price_usd": 0.2125887469
+        },
+        {
+          "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+          "name": "JUP / USDC",
+          "dex": "meteora",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2024-05-27T22:12:00Z",
+          "reserve_in_usd": 190988.9366,
+          "volume_usd_h24": 222497.177260544,
+          "price_change_h24": 10.92,
+          "base_token_price_usd": 0.2135737303
+        },
+        {
+          "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+          "name": "JUP / JitoSOL",
+          "dex": "meteora",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "pool_created_at": "2024-03-19T03:11:43Z",
+          "reserve_in_usd": 316758.8366,
+          "volume_usd_h24": 83594.3837137875,
+          "price_change_h24": 10.03,
+          "base_token_price_usd": 0.2115031062
+        },
+        {
+          "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+          "name": "JUP / SOL",
+          "dex": "meteora",
+          "base_token": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2024-04-24T11:12:00Z",
+          "reserve_in_usd": 172303.3208,
+          "volume_usd_h24": 152785.877336814,
+          "price_change_h24": 10.44,
+          "base_token_price_usd": 0.2133054927
+        }
+      ],
+      "ohlcv": {
+        "pool": "a90e0034-972d-4aaf-a623-11ca03eb893e",
+        "timeframe": "hour",
+        "list": [
+          [
+            1796634000,
+            0.21387969742649673,
+            0.21387969742649673,
+            0.21202252809295244,
+            0.21202252809295244,
+            40.58623126279298
+          ],
+          [
+            1796630400,
+            0.21221050908768782,
+            0.21477971295134196,
+            0.21155515348957465,
+            0.21387969742649673,
+            67464.0295601509
+          ],
+          [
+            1796626800,
+            0.21199573293553226,
+            0.21315731961738688,
+            0.21199573293553226,
+            0.21221050908768782,
+            44.56211044369121
+          ],
+          [
+            1796623200,
+            0.2126030882773412,
+            0.21456145324174977,
+            0.2118783684324927,
+            0.21199573293553226,
+            88128.19774110008
+          ],
+          [
+            1796619600,
+            0.2141506796861704,
+            0.21722727426182822,
+            0.21258614577024493,
+            0.2126030882773412,
+            95998.22750521198
+          ],
+          [
+            1796616000,
+            0.21281309618613312,
+            0.21620781375008027,
+            0.21281309618613312,
+            0.2141506796861704,
+            41024.52202118992
+          ],
+          [
+            1796612400,
+            0.2120510046510751,
+            0.21470421848137297,
+            0.2120510046510751,
+            0.21281309618613312,
+            20876.301121856457
+          ],
+          [
+            1796608800,
+            0.21124135612829614,
+            0.21385870525919473,
+            0.21124135612829614,
+            0.2120510046510751,
+            31986.63825759642
+          ],
+          [
+            1796605200,
+            0.2113257870487034,
+            0.2113257870487034,
+            0.20862728471808142,
+            0.21124135612829614,
+            81531.65573429735
+          ],
+          [
+            1796601600,
+            0.21197121811523983,
+            0.21246225044380446,
+            0.2113257870487034,
+            0.2113257870487034,
+            32.51314883589861
+          ],
+          [
+            1796598000,
+            0.2093895643484557,
+            0.21214343868020294,
+            0.2093895643484557,
+            0.21197121811523983,
+            41112.69279835248
+          ],
+          [
+            1796594400,
+            0.21244632662131538,
+            0.21244632662131538,
+            0.20864258297547958,
+            0.2093895643484557,
+            41123.2849708057
+          ],
+          [
+            1796590800,
+            0.21411650214692332,
+            0.21411650214692332,
+            0.21182333805493542,
+            0.21244632662131538,
+            59666.3061967064
+          ],
+          [
+            1796587200,
+            0.21207525931749976,
+            0.2146741872137486,
+            0.21207525931749976,
+            0.21411650214692332,
+            63972.45072019797
+          ],
+          [
+            1796583600,
+            0.21187660390480187,
+            0.2121533888690213,
+            0.20963815073587233,
+            0.21207525931749976,
+            21099.948938055226
+          ],
+          [
+            1796580000,
+            0.2137626487752966,
+            0.2137626487752966,
+            0.21139021726874668,
+            0.21187660390480187,
+            63527.82377784914
+          ],
+          [
+            1796576400,
+            0.2169312587537412,
+            0.21897836662966222,
+            0.21276156104390884,
+            0.2137626487752966,
+            140740.21820391723
+          ],
+          [
+            1796572800,
+            0.21444535384833294,
+            0.21790089072835425,
+            0.21415916239243535,
+            0.2169312587537412,
+            130911.16768207481
+          ],
+          [
+            1796569200,
+            0.21208257466447247,
+            0.21839028457918808,
+            0.21142787959119957,
+            0.21444535384833294,
+            206643.8862121443
+          ],
+          [
+            1796565600,
+            0.21031941901906986,
+            0.21387345009397063,
+            0.20814898791607342,
+            0.21208257466447247,
+            147426.1551700259
+          ],
+          [
+            1796562000,
+            0.2104856112612014,
+            0.21225736220994873,
+            0.2061686361125658,
+            0.21031941901906986,
+            95776.41333172668
+          ],
+          [
+            1796558400,
+            0.2045685619416088,
+            0.21081684650455013,
+            0.2045685619416088,
+            0.2104856112612014,
+            149691.06128657993
+          ],
+          [
+            1796554800,
+            0.20156730637284764,
+            0.20753735358928022,
+            0.20156730637284764,
+            0.2045685619416088,
+            101433.78200463534
+          ],
+          [
+            1796551200,
+            0.19543650395743475,
+            0.20423629644194424,
+            0.19543650395743475,
+            0.20156730637284764,
+            144403.65771615657
+          ]
+        ]
+      },
+      "account": {
+        "data": {
+          "parsed": {
+            "info": {
+              "decimals": 6,
+              "freezeAuthority": null,
+              "isInitialized": true,
+              "mintAuthority": null,
+              "supply": "6861485377971785"
+            },
+            "type": "mint"
+          },
+          "program": "spl-token",
+          "space": 82
+        },
+        "executable": false,
+        "lamports": 74282537543,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "space": 82
+      },
+      "supply": {
+        "amount": "6861485377971785",
+        "decimals": 6,
+        "uiAmount": 6861485377.971785,
+        "uiAmountString": "6861485377.971785"
+      },
+      "largest_accounts": [
+        {
+          "address": "HerLQEYBVEt74qCSsGaR5tVfqNEqB3LK",
+          "amount": "542057344859771",
+          "decimals": 6,
+          "uiAmount": 542057344.859771,
+          "uiAmountString": "542057344.859771",
+          "share_pct": 7.9
+        },
+        {
+          "address": "n3gFi5Q2iVMBGPnt91ND48cZqRv2EVus",
+          "amount": "384243181166420",
+          "decimals": 6,
+          "uiAmount": 384243181.16642,
+          "uiAmountString": "384243181.16642",
+          "share_pct": 5.6
+        },
+        {
+          "address": "QUVR9kC2tho1AFa2QDQhXaWXnU191SRt",
+          "amount": "329351298142646",
+          "decimals": 6,
+          "uiAmount": 329351298.142646,
+          "uiAmountString": "329351298.142646",
+          "share_pct": 4.8
+        },
+        {
+          "address": "f6Mw7wc9rvGSP6DAXFzGWK33FrMzKTs6",
+          "amount": "281320900496843",
+          "decimals": 6,
+          "uiAmount": 281320900.496843,
+          "uiAmountString": "281320900.496843",
+          "share_pct": 4.1
+        },
+        {
+          "address": "vEQfG52bmQFsgP2ZQhDBu48LK3Myq78M",
+          "amount": "253874958984956",
+          "decimals": 6,
+          "uiAmount": 253874958.984956,
+          "uiAmountString": "253874958.984956",
+          "share_pct": 3.7
+        },
+        {
+          "address": "q8LoEiyYBFVjVEL13YRAWtpGY5MqGhDZ",
+          "amount": "219567532095097",
+          "decimals": 6,
+          "uiAmount": 219567532.095097,
+          "uiAmountString": "219567532.095097",
+          "share_pct": 3.2
+        },
+        {
+          "address": "FtDbNrGX89fbsteZJqwXJpK8Yg1kHv5K",
+          "amount": "198983075961182",
+          "decimals": 6,
+          "uiAmount": 198983075.961182,
+          "uiAmountString": "198983075.961182",
+          "share_pct": 2.9
+        },
+        {
+          "address": "rjH9wQWYChnZriUqLmUP5TMCgaK3RKDP",
+          "amount": "178398619827266",
+          "decimals": 6,
+          "uiAmount": 178398619.827266,
+          "uiAmountString": "178398619.827266",
+          "share_pct": 2.6
+        },
+        {
+          "address": "Crw2vVyhtFJBNBB18DHcFC2W74VTDvCf",
+          "amount": "164675649071323",
+          "decimals": 6,
+          "uiAmount": 164675649.071323,
+          "uiAmountString": "164675649.071323",
+          "share_pct": 2.4
+        },
+        {
+          "address": "i8JqcLE7HcfXd2JYxYQFAhBj92vC5qH8",
+          "amount": "144091192937408",
+          "decimals": 6,
+          "uiAmount": 144091192.937408,
+          "uiAmountString": "144091192.937408",
+          "share_pct": 2.1
+        }
+      ],
+      "slot": 478533766,
+      "blockhash": "6TyTyGUdEU7As9MYDp1eonHEZAbcEnREEwEqFaJQpFRM"
+    },
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+      "identity": {
+        "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "name": "Bonk",
+        "symbol": "BONK",
+        "decimals": 5,
+        "coingecko_coin_id": "bonk",
+        "total_supply": "8799426251291999000",
+        "normalized_total_supply": "87994262512920",
+        "price_usd": "0.000002011811669",
+        "fdv_usd": "176362461",
+        "market_cap_usd": "176362461",
+        "volume_usd": {
+          "h24": "25315656"
+        },
+        "total_reserve_usd": 1309730.45,
+        "total_volume_usd_h24": 717423.96
+      },
+      "price": {
+        "usd": 2.011811669e-06,
+        "usd_market_cap": 176362461,
+        "usd_24h_vol": 25315656,
+        "usd_24h_change": 13.5836
+      },
+      "coin": {
+        "id": "bonk",
+        "symbol": "bonk",
+        "name": "Bonk",
+        "categories": [
+          "BNB Chain Ecosystem",
+          "Solana Ecosystem",
+          "Polygon Ecosystem",
+          "Meme",
+          "Arbitrum Ecosystem",
+          "Ethereum Ecosystem",
+          "Aptos Ecosystem",
+          "Dog-Themed",
+          "Solana Meme",
+          "Neon Ecosystem",
+          "GMCI Meme Index",
+          "GMCI Index",
+          "Made in USA",
+          "Unichain Ecosystem",
+          "Coinbase 50 Index",
+          "4chan-Themed"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 2e-06
+          },
+          "market_cap": {
+            "usd": 176362461
+          },
+          "fully_diluted_valuation": {
+            "usd": 176362461
+          },
+          "total_volume": {
+            "usd": 25315656
+          },
+          "circulating_supply": 87994262512920.11,
+          "total_supply": 87994262512920.11,
+          "price_change_percentage_24h": 13.5836,
+          "ath": {
+            "usd": 5.825e-05
+          },
+          "ath_date": {
+            "usd": "2024-11-19T20:01:06.000Z"
+          },
+          "last_updated": "2026-12-07T09:19:46.000Z"
+        }
+      },
+      "pools": [
+        {
+          "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "name": "Bonk / SOL",
+          "dex": "orca",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2026-05-01T00:00:04Z",
+          "reserve_in_usd": 195368.8982,
+          "volume_usd_h24": 258454.322609626,
+          "price_change_h24": 13.55,
+          "base_token_price_usd": 1.998039605e-06
+        },
+        {
+          "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+          "name": "Bonk / USDC",
+          "dex": "meteora",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2026-05-01T01:08:20Z",
+          "reserve_in_usd": 192077.4156,
+          "volume_usd_h24": 195452.817502279,
+          "price_change_h24": 14.05,
+          "base_token_price_usd": 2.005405458e-06
+        },
+        {
+          "address": "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+          "name": "Bonk / USDC",
+          "dex": "zerofi",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2026-06-16T19:28:58Z",
+          "reserve_in_usd": 62755.8358,
+          "volume_usd_h24": 210987.053134137,
+          "price_change_h24": 13.82,
+          "base_token_price_usd": 2.005433269e-06
+        },
+        {
+          "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+          "name": "Bonk / SOL",
+          "dex": "orca",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2023-07-05T14:33:04Z",
+          "reserve_in_usd": 50479.5251,
+          "volume_usd_h24": 7675.1084136283,
+          "price_change_h24": 13.72,
+          "base_token_price_usd": 2.008462602e-06
+        },
+        {
+          "address": "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+          "name": "Bonk / SOL",
+          "dex": "meteora",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2024-03-19T03:11:43Z",
+          "reserve_in_usd": 32393.1822,
+          "volume_usd_h24": 9600.1810848757,
+          "price_change_h24": 13.76,
+          "base_token_price_usd": 2.007873991e-06
+        },
+        {
+          "address": "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+          "name": "Bonk / SOL 0.25%",
+          "dex": "raydium-clmm",
+          "base_token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2024-02-08T02:04:35Z",
+          "reserve_in_usd": 20188.6234,
+          "volume_usd_h24": 6215.9865622626,
+          "price_change_h24": 14.04,
+          "base_token_price_usd": 2.008254289e-06
+        }
+      ],
+      "ohlcv": {
+        "pool": "1d48b527-7d2a-40b9-95d3-1dfa5fe90dd7",
+        "timeframe": "hour",
+        "list": [
+          [
+            1796634000,
+            2.0033218606359808e-06,
+            2.0150408435917328e-06,
+            1.9938380289851427e-06,
+            2.011262795093328e-06,
+            6503.800257029012
+          ],
+          [
+            1796630400,
+            1.9533825086431846e-06,
+            2.0104141288492126e-06,
+            1.9533825086431846e-06,
+            2.0033218606359808e-06,
+            16689.179970995865
+          ],
+          [
+            1796626800,
+            1.9378883336351007e-06,
+            1.9672297925629225e-06,
+            1.9345018295878333e-06,
+            1.9533825086431846e-06,
+            13447.981089877274
+          ],
+          [
+            1796623200,
+            1.934949377344212e-06,
+            1.95823604448553e-06,
+            1.9255043603449963e-06,
+            1.9378883336351007e-06,
+            14864.275528704422
+          ],
+          [
+            1796619600,
+            1.9406532262174133e-06,
+            1.972471147564348e-06,
+            1.9234638331104945e-06,
+            1.934949377344212e-06,
+            16201.307538628149
+          ],
+          [
+            1796616000,
+            1.9059471893316282e-06,
+            1.9438868710023557e-06,
+            1.8975975636571987e-06,
+            1.9406532262174133e-06,
+            10141.26391820444
+          ],
+          [
+            1796612400,
+            1.91210249802596e-06,
+            1.9259332650797362e-06,
+            1.899069218709008e-06,
+            1.9059471893316282e-06,
+            11130.754760462481
+          ],
+          [
+            1796608800,
+            1.8857038712543178e-06,
+            1.9171570348444116e-06,
+            1.8857038712543178e-06,
+            1.91210249802596e-06,
+            12752.730409448106
+          ],
+          [
+            1796605200,
+            1.882659099643509e-06,
+            1.8922852522105687e-06,
+            1.8652670332776082e-06,
+            1.8857038712543178e-06,
+            7539.190312436414
+          ],
+          [
+            1796601600,
+            1.8725532209693775e-06,
+            1.8928891884278335e-06,
+            1.8666078570801347e-06,
+            1.882659099643509e-06,
+            6952.9797191772905
+          ],
+          [
+            1796598000,
+            1.8508869453674597e-06,
+            1.8780788915569617e-06,
+            1.849285036136227e-06,
+            1.8725532209693775e-06,
+            4028.2594461686285
+          ],
+          [
+            1796594400,
+            1.862084619078938e-06,
+            1.869340776424474e-06,
+            1.8462702563017393e-06,
+            1.8508869453674597e-06,
+            7573.436394308327
+          ],
+          [
+            1796590800,
+            1.874350890838065e-06,
+            1.8809392460407973e-06,
+            1.8590945324594112e-06,
+            1.862084619078938e-06,
+            4385.29682549468
+          ],
+          [
+            1796587200,
+            1.8789118954398561e-06,
+            1.8889519952053075e-06,
+            1.8689586538908583e-06,
+            1.874350890838065e-06,
+            7194.866748704786
+          ],
+          [
+            1796583600,
+            1.8732513670987458e-06,
+            1.8873729822329336e-06,
+            1.8617011346509272e-06,
+            1.8789118954398561e-06,
+            4213.83323657907
+          ],
+          [
+            1796580000,
+            1.894394205598841e-06,
+            1.897967327690821e-06,
+            1.870654130356011e-06,
+            1.8732513670987458e-06,
+            8388.623808503191
+          ],
+          [
+            1796576400,
+            1.8976331774507547e-06,
+            1.9112937470814127e-06,
+            1.876684656924494e-06,
+            1.894394205598841e-06,
+            16199.890019570379
+          ],
+          [
+            1796572800,
+            1.8821339020465818e-06,
+            1.920614048396981e-06,
+            1.8782539298851826e-06,
+            1.8976331774507547e-06,
+            15566.39745623211
+          ],
+          [
+            1796569200,
+            1.8603661074901686e-06,
+            1.9009738613590662e-06,
+            1.8469663841490976e-06,
+            1.8821339020465818e-06,
+            10840.145866092666
+          ],
+          [
+            1796565600,
+            1.8577842449867178e-06,
+            1.8989149427604051e-06,
+            1.8472537646170062e-06,
+            1.8603661074901686e-06,
+            11062.456141808467
+          ],
+          [
+            1796562000,
+            1.8637574656006684e-06,
+            1.882797945372187e-06,
+            1.8382892678448994e-06,
+            1.8577842449867178e-06,
+            14561.344246813256
+          ],
+          [
+            1796558400,
+            1.806933820833433e-06,
+            1.8800127267586074e-06,
+            1.8044715007025516e-06,
+            1.8637574656006684e-06,
+            17032.571455552374
+          ],
+          [
+            1796554800,
+            1.7853843197732156e-06,
+            1.8124918110825091e-06,
+            1.7795214324804842e-06,
+            1.806933820833433e-06,
+            9906.279469617308
+          ],
+          [
+            1796551200,
+            1.7759401555426767e-06,
+            1.787736727484914e-06,
+            1.7625736661006856e-06,
+            1.7853843197732156e-06,
+            9351.604378646822
+          ]
+        ]
+      },
+      "account": {
+        "data": {
+          "parsed": {
+            "info": {
+              "decimals": 5,
+              "freezeAuthority": null,
+              "isInitialized": true,
+              "mintAuthority": null,
+              "supply": "8799426251291999226"
+            },
+            "type": "mint"
+          },
+          "program": "spl-token",
+          "space": 82
+        },
+        "executable": false,
+        "lamports": 1092343898134,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "space": 82
+      },
+      "supply": {
+        "amount": "8799426251291999000",
+        "decimals": 5,
+        "uiAmount": 87994262512920,
+        "uiAmountString": "87994262512920"
+      },
+      "largest_accounts": [
+        {
+          "address": "VB9aiJZ96GoTEnWF8Z3ivJDZKGejcQdW",
+          "amount": "862343772626615900",
+          "decimals": 6,
+          "uiAmount": 862343772626.616,
+          "uiAmountString": "862343772626.616",
+          "share_pct": 9.8
+        },
+        {
+          "address": "XcwmaGRWgXG5P9Dk5aipkr4qFjdpiPqJ",
+          "amount": "624759263841732000",
+          "decimals": 6,
+          "uiAmount": 624759263841.7319,
+          "uiAmountString": "624759263841.7319",
+          "share_pct": 7.1
+        },
+        {
+          "address": "4FPF723bhWqDoSNVDQt1QEiErBdJvTej",
+          "amount": "519166148826228000",
+          "decimals": 6,
+          "uiAmount": 519166148826.22797,
+          "uiAmountString": "519166148826.22797",
+          "share_pct": 5.9
+        },
+        {
+          "address": "jYmQJb5tKyg6avXWyqDFKicoLiDnHZcU",
+          "amount": "422372460062016000",
+          "decimals": 6,
+          "uiAmount": 422372460062.016,
+          "uiAmountString": "422372460062.016",
+          "share_pct": 4.8
+        },
+        {
+          "address": "R46uChHx1TpjxEfmLygfJqxB6LYLb9i9",
+          "amount": "369575902554263940",
+          "decimals": 6,
+          "uiAmount": 369575902554.2639,
+          "uiAmountString": "369575902554.2639",
+          "share_pct": 4.2
+        },
+        {
+          "address": "4sTrZcwMQ9AaWqJ6ziML94oK27o4G4Fy",
+          "amount": "343177623800388000",
+          "decimals": 6,
+          "uiAmount": 343177623800.38794,
+          "uiAmountString": "343177623800.38794",
+          "share_pct": 3.9
+        },
+        {
+          "address": "8MHzco28sSaKDT8SF9jfUDB2gYLZTUEo",
+          "amount": "299180492543927940",
+          "decimals": 6,
+          "uiAmount": 299180492543.9279,
+          "uiAmountString": "299180492543.9279",
+          "share_pct": 3.4
+        },
+        {
+          "address": "SQogHH7wsKw9BAMRuXNNWwSvyr2ZRvxh",
+          "amount": "272782213790051970",
+          "decimals": 6,
+          "uiAmount": 272782213790.05197,
+          "uiAmountString": "272782213790.05197",
+          "share_pct": 3.1
+        },
+        {
+          "address": "YbVMq5QPePXDdKKrWzZCHnDeobFnnM8q",
+          "amount": "246383935036175970",
+          "decimals": 6,
+          "uiAmount": 246383935036.17596,
+          "uiAmountString": "246383935036.17596",
+          "share_pct": 2.8
+        },
+        {
+          "address": "Dw6WCGnXBP3WDBahQJFjkjTnKix43L7s",
+          "amount": "219985656282299970",
+          "decimals": 6,
+          "uiAmount": 219985656282.29996,
+          "uiAmountString": "219985656282.29996",
+          "share_pct": 2.5
+        }
+      ],
+      "slot": 478533880,
+      "blockhash": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"
+    },
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": {
+      "identity": {
+        "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+        "name": "Jito",
+        "symbol": "JTO",
+        "decimals": 9,
+        "coingecko_coin_id": "jito-governance-token",
+        "total_supply": "985840285280344600",
+        "normalized_total_supply": "985840285.2803446",
+        "price_usd": "0.163263",
+        "fdv_usd": "163262547",
+        "market_cap_usd": "90171387",
+        "volume_usd": {
+          "h24": "12955261"
+        },
+        "total_reserve_usd": 638353.83,
+        "total_volume_usd_h24": 103231.63
+      },
+      "price": {
+        "usd": 0.163263,
+        "usd_market_cap": 90171387,
+        "usd_24h_vol": 12955261,
+        "usd_24h_change": 5.26507
+      },
+      "coin": {
+        "id": "jito-governance-token",
+        "symbol": "jto",
+        "name": "Jito",
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "Solana Ecosystem",
+          "Liquid Staking Governance Tokens",
+          "Multicoin Capital Portfolio",
+          "Alameda Research Portfolio",
+          "Delphi Ventures Portfolio",
+          "Liquid Staking",
+          "Made in USA"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 0.163263
+          },
+          "market_cap": {
+            "usd": 90171387
+          },
+          "fully_diluted_valuation": {
+            "usd": 163262547
+          },
+          "total_volume": {
+            "usd": 12955261
+          },
+          "circulating_supply": 552309075,
+          "total_supply": 1000000000,
+          "price_change_percentage_24h": 5.26507,
+          "ath": {
+            "usd": 6.01
+          },
+          "ath_date": {
+            "usd": "2023-12-07T08:04:48.000Z"
+          },
+          "last_updated": "2026-12-07T09:19:46.000Z"
+        }
+      },
+      "pools": [
+        {
+          "address": "G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA",
+          "name": "JTO / JitoSOL",
+          "dex": "orca",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "pool_created_at": "2026-05-01T00:03:22Z",
+          "reserve_in_usd": 496218.1525,
+          "volume_usd_h24": 77369.3678514588,
+          "price_change_h24": 5.31,
+          "base_token_price_usd": 0.1633293272
+        },
+        {
+          "address": "2UhFnySoJi6c89aydGAGS7ZRemo2dbkFRhvSJqDX4gHJ",
+          "name": "JTO / SOL",
+          "dex": "orca",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2026-05-01T00:01:14Z",
+          "reserve_in_usd": 117451.5137,
+          "volume_usd_h24": 22541.1169172893,
+          "price_change_h24": 5.05,
+          "base_token_price_usd": 0.1621017751
+        },
+        {
+          "address": "4UVvSVdeth9mxpPe4nwwZseXPd2bqqDm4xVaJSve3DXw",
+          "name": "JTO / JitoSOL",
+          "dex": "orca",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+          "pool_created_at": "2023-12-06T17:33:02Z",
+          "reserve_in_usd": 46632.9151,
+          "volume_usd_h24": 325.5247757797,
+          "price_change_h24": 2.61,
+          "base_token_price_usd": 0.162531703
+        },
+        {
+          "address": "93MjUKNKxazKmgS3GBX2Gj2BttEjJUyi7NYeyDHdHSc2",
+          "name": "JTO / USDC",
+          "dex": "orca",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2023-12-06T17:33:02Z",
+          "reserve_in_usd": 14148.9504,
+          "volume_usd_h24": 497.8438332147,
+          "price_change_h24": 5.39,
+          "base_token_price_usd": 0.1639034413
+        },
+        {
+          "address": "JVoPtWWDsRcLvQosu5fWc2CaNF6jEtJzbxdPtcEuvZo",
+          "name": "JTO / SOL 1%",
+          "dex": "raydium-clmm",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "So11111111111111111111111111111111111111112",
+          "pool_created_at": "2024-02-08T02:04:35Z",
+          "reserve_in_usd": 12396.0399,
+          "volume_usd_h24": 362.7994196041,
+          "price_change_h24": 4.15,
+          "base_token_price_usd": 0.1638674438
+        },
+        {
+          "address": "AwBhvNXf5X5hNbC1jAqrJ7Stx5xLuG97xDjJ9PNy1h65",
+          "name": "JTO / USDC",
+          "dex": "orca",
+          "base_token": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+          "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "pool_created_at": "2023-12-07T02:05:43Z",
+          "reserve_in_usd": 1487.2013,
+          "volume_usd_h24": 892.7306851353,
+          "price_change_h24": 5.4,
+          "base_token_price_usd": 0.1634200938
+        }
+      ],
+      "ohlcv": {
+        "pool": "61acba7c-0974-40fc-ad9c-9f950f0f3b24",
+        "timeframe": "hour",
+        "list": [
+          [
+            1796634000,
+            0.1638922469417024,
+            0.1638922469417024,
+            0.16285312508619376,
+            0.16296200695882093,
+            603.4013430803226
+          ],
+          [
+            1796630400,
+            0.16059950503010623,
+            0.1638922469417024,
+            0.16059950503010623,
+            0.1638922469417024,
+            235.38721254816116
+          ],
+          [
+            1796626800,
+            0.16123551578545162,
+            0.16163251615271002,
+            0.16010479057613153,
+            0.16059950503010623,
+            2260.922241516996
+          ],
+          [
+            1796623200,
+            0.15999482281323624,
+            0.16225258362190528,
+            0.15999482281323624,
+            0.16123551578545162,
+            757.7625790067196
+          ],
+          [
+            1796619600,
+            0.16164489196720894,
+            0.16357105805993963,
+            0.15999482281323624,
+            0.15999482281323624,
+            1072.7592594412138
+          ],
+          [
+            1796616000,
+            0.1594940780739182,
+            0.16179931203386047,
+            0.159222095697242,
+            0.16164489196720894,
+            964.0203163836165
+          ],
+          [
+            1796612400,
+            0.1601054908142204,
+            0.16235727437111327,
+            0.15912449766345121,
+            0.1594940780739182,
+            2535.6310327012384
+          ],
+          [
+            1796608800,
+            0.15957956941270215,
+            0.16107440423952063,
+            0.15957956941270215,
+            0.1601054908142204,
+            1932.163637372133
+          ],
+          [
+            1796605200,
+            0.15872295193482888,
+            0.15957956941270215,
+            0.1573610401107513,
+            0.15957956941270215,
+            845.7619226453742
+          ],
+          [
+            1796601600,
+            0.1626491891800966,
+            0.16266746474389554,
+            0.15855485282983756,
+            0.15872295193482888,
+            5204.646353053717
+          ],
+          [
+            1796598000,
+            0.1607240758585863,
+            0.16284417105474552,
+            0.1607240758585863,
+            0.1626491891800966,
+            2736.3231134641223
+          ],
+          [
+            1796594400,
+            0.16359075401583933,
+            0.16359075401583933,
+            0.1607240758585863,
+            0.1607240758585863,
+            1034.144143794981
+          ],
+          [
+            1796590800,
+            0.16431595475232066,
+            0.1647251391694729,
+            0.163336002549315,
+            0.16359075401583933,
+            1158.8297846887797
+          ],
+          [
+            1796587200,
+            0.1633140249895753,
+            0.16431595475232066,
+            0.16311259280913212,
+            0.16431595475232066,
+            605.8045298554896
+          ],
+          [
+            1796583600,
+            0.16253842290026826,
+            0.1633140249895753,
+            0.1619258178741984,
+            0.1633140249895753,
+            1948.0301762707495
+          ],
+          [
+            1796580000,
+            0.16321124147629848,
+            0.1644320741714036,
+            0.1624610641466293,
+            0.16253842290026826,
+            4160.2221561397455
+          ],
+          [
+            1796576400,
+            0.16520181685932703,
+            0.16548924543123447,
+            0.1626601422517002,
+            0.16321124147629848,
+            8349.433064717354
+          ],
+          [
+            1796572800,
+            0.16435244422019787,
+            0.16804242537271763,
+            0.16412559470900642,
+            0.16520181685932703,
+            4806.234254054223
+          ],
+          [
+            1796569200,
+            0.16213396270253747,
+            0.16661586254587477,
+            0.16119891620104249,
+            0.16435244422019787,
+            4878.568252705861
+          ],
+          [
+            1796565600,
+            0.16174855992481085,
+            0.1631860384502374,
+            0.1604867572260283,
+            0.16213396270253747,
+            5024.887505486398
+          ],
+          [
+            1796562000,
+            0.16388492035247568,
+            0.16474780581949858,
+            0.16029807719454575,
+            0.16174855992481085,
+            3971.7370946733226
+          ],
+          [
+            1796558400,
+            0.1591450051324573,
+            0.16511317610188067,
+            0.1591450051324573,
+            0.16388492035247568,
+            8323.14188601528
+          ],
+          [
+            1796554800,
+            0.15896232104275876,
+            0.15954127515149522,
+            0.1579358522763321,
+            0.1591450051324573,
+            3541.401993535842
+          ],
+          [
+            1796551200,
+            0.15664353275682008,
+            0.15996077429584268,
+            0.1553195248615146,
+            0.15896232104275876,
+            5866.907834527307
+          ]
+        ]
+      },
+      "account": {
+        "data": {
+          "parsed": {
+            "info": {
+              "decimals": 9,
+              "freezeAuthority": null,
+              "isInitialized": true,
+              "mintAuthority": null,
+              "supply": "985840285280344580"
+            },
+            "type": "mint"
+          },
+          "program": "spl-token",
+          "space": 82
+        },
+        "executable": false,
+        "lamports": 17559788072,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "space": 82
+      },
+      "supply": {
+        "amount": "985840285280344600",
+        "decimals": 9,
+        "uiAmount": 985840285.2803446,
+        "uiAmountString": "985840285.2803446"
+      },
+      "largest_accounts": [
+        {
+          "address": "h4ZmsTzVg4Hn7SEMiBazzAQGAnT33iuC",
+          "amount": "122244195374762720",
+          "decimals": 6,
+          "uiAmount": 122244195374.76273,
+          "uiAmountString": "122244195374.76273",
+          "share_pct": 12.4
+        },
+        {
+          "address": "6oTJWfaxy3MjXMBsFHcJXTyofgVEzXDA",
+          "amount": "90697306245791700",
+          "decimals": 6,
+          "uiAmount": 90697306245.7917,
+          "uiAmountString": "90697306245.7917",
+          "share_pct": 9.2
+        },
+        {
+          "address": "E5PFGzfKuy8XbxQKNuqfGB3C8HmWq6kf",
+          "amount": "74923861681306180",
+          "decimals": 6,
+          "uiAmount": 74923861681.30618,
+          "uiAmountString": "74923861681.30618",
+          "share_pct": 7.6
+        },
+        {
+          "address": "XMouks9fgEa6jSFy3m9eDiNiXLuPa1Cp",
+          "amount": "60136257402101016",
+          "decimals": 6,
+          "uiAmount": 60136257402.10101,
+          "uiAmountString": "60136257402.10101",
+          "share_pct": 6.1
+        },
+        {
+          "address": "PNhqyQdUX325VGbk6rYPZAAbwUUQxbFC",
+          "amount": "52249535119858260",
+          "decimals": 6,
+          "uiAmount": 52249535119.85825,
+          "uiAmountString": "52249535119.85825",
+          "share_pct": 5.3
+        },
+        {
+          "address": "15ewuzhw9VjLScGxk1WkhG5dPZGu2yh6",
+          "amount": "43376972552335170",
+          "decimals": 6,
+          "uiAmount": 43376972552.33517,
+          "uiAmountString": "43376972552.33517",
+          "share_pct": 4.4
+        },
+        {
+          "address": "G9QVycSL1LKhAEA7WZKv5xZMtL3D6sEP",
+          "amount": "38447771125933440",
+          "decimals": 6,
+          "uiAmount": 38447771125.93344,
+          "uiAmountString": "38447771125.93344",
+          "share_pct": 3.9
+        },
+        {
+          "address": "nXjXgZY8HcjCy3CB19JenAQbuXSdkGbW",
+          "amount": "34504409984812064",
+          "decimals": 6,
+          "uiAmount": 34504409984.812065,
+          "uiAmountString": "34504409984.812065",
+          "share_pct": 3.5
+        },
+        {
+          "address": "MFNwNMVWjrAXzAkZLWNKYnCEKYAmztbr",
+          "amount": "30561048843690680",
+          "decimals": 6,
+          "uiAmount": 30561048843.69068,
+          "uiAmountString": "30561048843.69068",
+          "share_pct": 3.1
+        },
+        {
+          "address": "5YkDQwJMQFrXTAV4EozFJjevURcUnBL6",
+          "amount": "27603527987849650",
+          "decimals": 6,
+          "uiAmount": 27603527987.849648,
+          "uiAmountString": "27603527987.849648",
+          "share_pct": 2.8
+        }
+      ],
+      "slot": 478533885,
+      "blockhash": "EkSnNWid2cvwEVnVx9aBqawnmiCNiDgp3gUdkDPTKN1N"
+    }
+  },
+  "new_pools": [
+    {
+      "address": "Bfuwa2UzcB8auwB7AAdNdtGyUxV7fCCKwmt56vA6wJPR",
+      "name": "SHEEP / SOL",
+      "dex": "pump-fun",
+      "base_token": "2zRdAyb2Q74MYKekZxLW2a1xsKFDbiLVChGjB8eCpump",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:42:18Z",
+      "base_token_price_usd": 2.489444625464099e-06,
+      "reserve_in_usd": 2138.05762648945,
+      "volume_usd_h24": 81.7348394224,
+      "price_change_h24": 0,
+      "fdv_usd": 2608.4365269974,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 1,
+        "sells": 0
+      }
+    },
+    {
+      "address": "7sVodaZdVTnkDBUKKvTqPEuj6kK94qR2Pd6UEtTr6Kus",
+      "name": "HELLO / SOL",
+      "dex": "pump-fun",
+      "base_token": "FACKTzSigEcq9UW6CaqSxYaFYQJbfufLNvSw6eFKHoe4",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:42:10Z",
+      "base_token_price_usd": 1.8988299496923317e-06,
+      "reserve_in_usd": 1603.95653584334,
+      "volume_usd_h24": 4.65725574,
+      "price_change_h24": 0,
+      "fdv_usd": 3865.883519,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 1,
+        "sells": 0
+      }
+    },
+    {
+      "address": "12uiH8N5SyrnkbSZvUGeRAt4dCfsYagGZYABbqDL3EKD",
+      "name": "RUGE / USDC",
+      "dex": "pump-fun",
+      "base_token": "8tyKGuwu68uh1riqH4rb6uz69FQBApfMgNQXSCLFpump",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "pool_created_at": "2026-12-06T23:42:01Z",
+      "base_token_price_usd": 1.6434740386626663e-06,
+      "reserve_in_usd": 1305.24436440929,
+      "volume_usd_h24": 7.189583936,
+      "price_change_h24": 6.631,
+      "fdv_usd": 8554.139898,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 2,
+        "sells": 1
+      }
+    },
+    {
+      "address": "E3719dM7r6yfzbwWs65sZLkKdcAnB2JTPemGWipvkRQm",
+      "name": "LAURA / SOL",
+      "dex": "pump-fun",
+      "base_token": "9K5a7xPwtNWLEEX1owJqqnJ3fUco5Lt8zr5FYB2kpump",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:58Z",
+      "base_token_price_usd": 6.221598013548929e-06,
+      "reserve_in_usd": 2343.1807,
+      "volume_usd_h24": 16.5370694038,
+      "price_change_h24": 91.469,
+      "fdv_usd": 6750.333716,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 5,
+        "sells": 2
+      }
+    },
+    {
+      "address": "GA5XDWaXBBLjLeVFw28FBFc2zD3ULmHKKuXffinPWVjV",
+      "name": "QUACKNAP / SOL",
+      "dex": "pump-fun",
+      "base_token": "2o497m5qaYXkpXU1fPP7G4nHa3Fpw2AwefRi8eFQpump",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:55Z",
+      "base_token_price_usd": 4.123007364091415e-06,
+      "reserve_in_usd": 2428.9771,
+      "volume_usd_h24": 841.4385149268,
+      "price_change_h24": 7.225,
+      "fdv_usd": 3440.248892,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 14,
+        "sells": 8
+      }
+    },
+    {
+      "address": "FWkMLt87YKE8hL75oqKF31i78wQTLU15WiDtPvbmu4Q",
+      "name": "\u202eUNITAS / SOL",
+      "dex": "meteora-damm-v2",
+      "base_token": "78BMvNdtjmYFegCiR3CCdiBiWWLvia2mBpwYASX5LvtL",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:49Z",
+      "base_token_price_usd": 0.0006804099673574671,
+      "reserve_in_usd": 1284.1004,
+      "volume_usd_h24": 43.6497916457,
+      "price_change_h24": 4.044,
+      "fdv_usd": 652346.7725,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 3,
+        "sells": 2
+      }
+    },
+    {
+      "address": "9vU17YyXkQfhAmeftXxWFJX2rmb3ECUQz7YKJ6BxDgHr",
+      "name": "\u7f8a\u7fb4\u7fb4 / SOL",
+      "dex": "meteora-damm-v2",
+      "base_token": "5scQrZPGFFUadiJaY5Nyz9F62ToKiXn1UD2rXY22WEqj",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:49Z",
+      "base_token_price_usd": 1.3870290908325587e-05,
+      "reserve_in_usd": 26467.558,
+      "volume_usd_h24": 1115.9435947921,
+      "price_change_h24": 6.408,
+      "fdv_usd": 13821.82566,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 5,
+        "sells": 2
+      }
+    },
+    {
+      "address": "GfW1DFfmu2WWoPw47mgttLJjNyqieY3N6yARKx4Ry85N",
+      "name": "Lone / SOL",
+      "dex": "pump-fun",
+      "base_token": "HsMeS8T9anrJQoWbTTKQhV1AjZ74mfdyDedpJWrKpump",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:47Z",
+      "base_token_price_usd": 5.552631679271093e-06,
+      "reserve_in_usd": 1572.2136,
+      "volume_usd_h24": 170.4385368837,
+      "price_change_h24": 13.003,
+      "fdv_usd": 4019.789152,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 19,
+        "sells": 15
+      }
+    },
+    {
+      "address": "8oGeTcCmRzMqfTHwEXnmHZWwY3hx1QpnKfPgsA6ZPhyL",
+      "name": "\u7f8a / SOL",
+      "dex": "pump-fun",
+      "base_token": "DnUywLV2yhNgCymRNNbuW95agVUQYGkfVLpTSFMH8Ny6",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:45Z",
+      "base_token_price_usd": 1.8212713446639839e-06,
+      "reserve_in_usd": 2115.7881,
+      "volume_usd_h24": 1008.136581131,
+      "price_change_h24": 29.83,
+      "fdv_usd": 2842.249554,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 9,
+        "sells": 7
+      }
+    },
+    {
+      "address": "7NinaS9NUaXSY83vGMwXSzXKYXLT3NoMt1ybFzzFvXiu",
+      "name": "GIGACAT / SOL",
+      "dex": "pump-fun",
+      "base_token": "4ALDjGkq9QrrKkYVtipaLaJmdNxsNGWp1GqNv39Npump",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:41Z",
+      "base_token_price_usd": 8.723706328791274e-08,
+      "reserve_in_usd": 559.5188,
+      "volume_usd_h24": 310.0110129962,
+      "price_change_h24": -54.387,
+      "fdv_usd": 1662.4198558,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 26,
+        "sells": 16
+      }
+    },
+    {
+      "address": "9ZQcDS6zUMemaUVTRLPG5UkrP5iZSFPm6YSLHbdj1BQ",
+      "name": "BROWN / SOL",
+      "dex": "meteora-damm-v2",
+      "base_token": "27fbQtCuwze7CSZr95UaJFTbiq79bVqdKoYemEf3vvJg",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:33Z",
+      "base_token_price_usd": 8.70489512093994e-06,
+      "reserve_in_usd": 16521.2733,
+      "volume_usd_h24": 1315.3659504934,
+      "price_change_h24": 11.162,
+      "fdv_usd": 8731.955025732,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 112,
+        "sells": 27
+      }
+    },
+    {
+      "address": "DTbGmXKaGFV2PA4gx7WinuE3iKy9tMvuQ3RabNFrugpy",
+      "name": "SolAURA / SOL",
+      "dex": "pump-fun",
+      "base_token": "9v214mYF86uHU2ftW3ujz1155JqUJiaawZxGBvdy3Y1p",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "pool_created_at": "2026-12-06T23:41:31Z",
+      "base_token_price_usd": 1.4254317478991268e-07,
+      "reserve_in_usd": 172.0855,
+      "volume_usd_h24": 102.8025071911,
+      "price_change_h24": -90.607,
+      "fdv_usd": 330.6936904,
+      "market_cap_usd": null,
+      "txns_h24": {
+        "buys": 34,
+        "sells": 40
+      }
+    }
+  ],
+  "peers": {
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": {
+      "symbol": "PYTH",
+      "name": "Pyth Network",
+      "market_cap_usd": 332573549,
+      "total_volume_usd": 17621234,
+      "circulating_supply": 7874957739.362294,
+      "total_supply": 10000000000,
+      "liquidity_top6_usd": 358052.15,
+      "volume_top6_usd": 450112.16,
+      "categories": [
+        "Infrastructure",
+        "Decentralized Finance (DeFi)",
+        "Oracle",
+        "Analytics"
+      ]
+    },
+    "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+      "symbol": "RAY",
+      "name": "Raydium",
+      "market_cap_usd": 336099712,
+      "total_volume_usd": 48984957,
+      "circulating_supply": 269963496.376178,
+      "total_supply": 554997251.661875,
+      "liquidity_top6_usd": 11709026.13,
+      "volume_top6_usd": 7418739.28,
+      "categories": [
+        "Decentralized Exchange (DEX)",
+        "Exchange-based Tokens",
+        "Decentralized Finance (DeFi)",
+        "Yield Farming"
+      ]
+    },
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": {
+      "symbol": "WIF",
+      "name": "dogwifhat",
+      "market_cap_usd": 126281703,
+      "total_volume_usd": 37876977,
+      "circulating_supply": 998926392,
+      "total_supply": 998926392,
+      "liquidity_top6_usd": 3683876.98,
+      "volume_top6_usd": 1066790.49,
+      "categories": [
+        "Solana Ecosystem",
+        "Meme",
+        "Dog-Themed",
+        "Solana Meme"
+      ]
+    },
+    "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE": {
+      "symbol": "ORCA",
+      "name": "Orca",
+      "market_cap_usd": 67136477,
+      "total_volume_usd": 8320862,
+      "circulating_supply": 60798727.184715,
+      "total_supply": 74999495.521854,
+      "liquidity_top6_usd": 2040542.52,
+      "volume_top6_usd": 567442.89,
+      "categories": [
+        "Decentralized Exchange (DEX)",
+        "Exchange-based Tokens",
+        "Decentralized Finance (DeFi)",
+        "Yield Farming"
+      ]
+    },
+    "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof": {
+      "symbol": "RENDER",
+      "name": "Render",
+      "market_cap_usd": 612727878,
+      "total_volume_usd": 35202431,
+      "circulating_supply": 556835595.9142725,
+      "total_supply": 562634356.2821107,
+      "liquidity_top6_usd": 477242.62,
+      "volume_top6_usd": 330813.12,
+      "categories": [
+        "Artificial Intelligence (AI)",
+        "NFT",
+        "Metaverse",
+        "Solana Ecosystem"
+      ]
+    }
+  }
+}
