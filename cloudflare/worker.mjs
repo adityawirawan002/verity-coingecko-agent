@@ -64,7 +64,7 @@ function workerEnv(mode, env) {
     MODE: mode,
     COINGECKO_API_KEY: key,
     COINGECKO_PRO_API_KEY: key,
-    SOLANA_RPC_URL: env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com',
+    SOLANA_RPC_URL: env.SOLANA_RPC_URL || 'https://solana-rpc.publicnode.com',
     HTTP_TIMEOUT_MS: String(env.HTTP_TIMEOUT_MS || 9000),
   };
 }
@@ -260,7 +260,7 @@ function serveStatic(url, request) {
 }
 
 export default {
-  async fetch(request, ctx, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
       if (url.pathname.startsWith('/api/')) return await handleApi(request, url, env);

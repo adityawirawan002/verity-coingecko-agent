@@ -11,10 +11,10 @@ const MAX_ATTEMPTS = 2;
 const BASE_BACKOFF_MS = 400;
 
 export class SolanaClient {
-  constructor({ mode = 'demo', rpcUrl = DEFAULT_RPC, fetchImpl = globalThis.fetch, timeoutMs = 9000, fixture = null } = {}) {
+  constructor({ mode = 'demo', rpcUrl = DEFAULT_RPC, fetchImpl = null, timeoutMs = 9000, fixture = null } = {}) {
     this.mode = mode;
     this.rpcUrl = rpcUrl || DEFAULT_RPC;
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl = fetchImpl ? ((...a) => fetchImpl(...a)) : ((...a) => fetch(...a));
     this.timeoutMs = timeoutMs;
     this.fixture = fixture;
     this.calls = 0;

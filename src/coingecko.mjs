@@ -57,10 +57,10 @@ class RateLimiter {
 }
 
 export class CoinGeckoClient {
-  constructor({ mode = 'demo', key = '', fetchImpl = globalThis.fetch, cacheTtlMs = CACHE_TTL_MS, timeoutMs = 9000, fixture = null } = {}) {
+  constructor({ mode = 'demo', key = '', fetchImpl = null, cacheTtlMs = CACHE_TTL_MS, timeoutMs = 9000, fixture = null } = {}) {
     this.mode = mode;
     this.key = key;
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl = fetchImpl ? ((...a) => fetchImpl(...a)) : ((...a) => fetch(...a));
     this.cacheTtlMs = cacheTtlMs;
     this.timeoutMs = timeoutMs;
     this.fixture = fixture;
