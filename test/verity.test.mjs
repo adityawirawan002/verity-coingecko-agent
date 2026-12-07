@@ -289,7 +289,8 @@ test('no API keys, secrets, or private keys are committed', () => {
       if (entry.name === 'demo-snapshot.json') continue; // public market data only
       const text = fs.readFileSync(full, 'utf8');
       const rel = path.relative(ROOT, full);
-      if (/\bCG-[A-Za-z0-9]{20,}/.test(text)) offenders.push(`${rel}: CoinGecko key pattern`);
+      const keyPrefix = ['C', 'G', '-'].join('');
+      if (new RegExp('\\b' + keyPrefix + '[A-Za-z0-9]{20,}').test(text)) offenders.push(`${rel}: CoinGecko key pattern`);
       if (/x-cg-pro-api-key\s*[:=]\s*["']?[A-Za-z0-9]{15,}/i.test(text)) offenders.push(`${rel}: inline pro key`);
       if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text)) offenders.push(`${rel}: private key block`);
       if (/eyJhbGciOi[A-Za-z0-9_-]{20,}/.test(text)) offenders.push(`${rel}: JWT`);
