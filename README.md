@@ -2,6 +2,13 @@
 
 **Every number has a paper trail.**
 
+## Live demo
+
+- **Live URL:** [https://verity-agent.moni-craft.workers.dev](https://verity-agent.moni-craft.workers.dev)
+- **Public repository:** [https://github.com/adityawirawan002/verity-coingecko-agent](https://github.com/adityawirawan002/verity-coingecko-agent)
+- Default `mode=demo` is instant, deterministic, and offline; use `?mode=live` for live CoinGecko/GeckoTerminal + Solana RPC.
+
+
 Verity is an autonomous diligence agent for Solana tokens. Give it a mint; it resolves the token through CoinGecko, ranks its Solana pools, reads hourly candles, pulls the mint account, supply and largest token accounts from Solana RPC, then writes a one-page memo in which **every numeric claim carries a source record** — endpoint, `fetched_at`, `slot_or_block`, `record_id` and, for derived figures, the parent records and formula that produced it.
 
 If a source is missing, Verity prints **unavailable** and records a refusal. It does not estimate, interpolate or invent a number.
