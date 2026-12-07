@@ -244,6 +244,54 @@ function serveStatic(url, request) {
   }
   let path = decodeURIComponent(url.pathname);
   if (path === '/' || path === '') path = '/index.html';
+
+  if (path === '/demo' || path === '/demo/') {
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Verity — 2m17s Demo Walkthrough (CoinGecko x Solana)</title>
+<style>
+  body { margin:0; background:#141311; color:#f4efe6; font-family: ui-serif, Georgia, serif; display:flex; flex-direction:column; align-items:center; padding:28px 18px; }
+  .wrap { max-width: 1120px; width: 100%; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:18px; border-bottom:1px solid #332f2a; padding-bottom:12px; }
+  h1 { margin:0; font-size:24px; font-weight:600; }
+  h1 em { color:#d46b47; font-style:italic; }
+  .links { font-family: ui-monospace, monospace; font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
+  a { color:#a8d5ba; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  video { width:100%; aspect-ratio:16/9; background:#000; border:1px solid #332f2a; border-radius:6px; box-shadow:0 14px 40px rgba(0,0,0,.45); }
+  .meta { margin-top:14px; font-family: ui-monospace, monospace; font-size:12px; color:#b8b0a3; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Verity — <em>Every number has a paper trail.</em> (2m17s Walkthrough)</h1>
+    <div class="links">
+      <a href="/">Interactive Demo</a>
+      <a href="/?mode=live">Live CoinGecko Pro Mode</a>
+      <a href="https://github.com/adityawirawan002/verity-coingecko-agent" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://github.com/adityawirawan002/verity-coingecko-agent/releases/download/v1.0.0/verity-demo.webm" download>Download WebM (6.7 MB)</a>
+    </div>
+  </header>
+  <video controls autoplay muted playsinline preload="metadata">
+    <source src="https://github.com/adityawirawan002/verity-coingecko-agent/releases/download/v1.0.0/verity-demo.webm" type="video/webm" />
+    Your browser cannot play WebM inline. <a href="https://github.com/adityawirawan002/verity-coingecko-agent/releases/download/v1.0.0/verity-demo.webm">Download the video here</a>.
+  </video>
+  <div class="meta">
+    <span>Data powered by CoinGecko · Solana Mainnet RPC · Ed25519 Policy Receipts</span>
+    <span>1280×720 · 137.5s · Deterministic + Live Analyst Pro</span>
+  </div>
+</div>
+</body>
+</html>`;
+    return text(200, html, 'text/html; charset=utf-8', {
+      'cache-control': 'public, max-age=300',
+    });
+  }
+
   let body = STATIC_FILES[path];
   if (body === undefined) return text(404, 'not found', 'text/plain; charset=utf-8');
   if (path === '/app.js' && resolveWorkerMode(url) === 'live') {
