@@ -7,6 +7,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
+    "build": "node scripts/build-worker.mjs",
     "start": "node src/server.mjs",
     "demo": "MODE=demo node src/server.mjs",
     "memo": "MODE=demo node src/cli.mjs",

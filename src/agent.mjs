@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CoinGeckoClient, resolveKey } from './coingecko.mjs';
-import { SolanaClient, parseMintAccount, holderConcentration } from './solana.mjs';
+import { SolanaClient, solanaRpcChain, parseMintAccount, holderConcentration } from './solana.mjs';
 import { SourceLedger, auditGrounded, memoHash, formatValue, ProvenanceError } from './provenance.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -458,6 +458,7 @@ export async function runDiligence({ mint, mode = 'demo', env = process.env, fet
     solana: {
       slot: provenanceSlot,
       rpc: mode === 'demo' ? 'fixture://solana/mainnet' : sol.rpcUrl,
+      failover_rpcs: mode === 'demo' ? [] : sol.rpcUrls.slice(1),
       mint_authority: mintState.mint_authority ?? null,
       freeze_authority: mintState.freeze_authority ?? null,
       top_accounts: holders.available ? holders.accounts.map((a) => ({ address: a.address, share_pct: round(a.share_pct, 4) })) : [],

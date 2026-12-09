@@ -6,14 +6,23 @@
 // provenance instead of guessing. In demo mode every call is served from the
 // fixture with the fixed slot recorded there, so no socket is ever opened.
 
-export const DEFAULT_RPC = 'https://api.mainnet-beta.solana.com';
+export const DEFAULT_RPC = 'https://solana-rpc.publicnode.com';
+export const DEFAULT_FALLBACK_RPCS = [
+  'https://api.mainnet-beta.solana.com',
+  'https://solana.api.pocket.network',
+  'https://solana-rpc.publicnode.com',
+];
+export function solanaRpcChain({ primary = DEFAULT_RPC, fallbacks = DEFAULT_FALLBACK_RPCS } = {}) {
+  return [...new Set([primary, ...fallbacks].map((url) => String(url || '').trim()).filter(Boolean))];
+}
 const MAX_ATTEMPTS = 2;
 const BASE_BACKOFF_MS = 400;
 
 export class SolanaClient {
-  constructor({ mode = 'demo', rpcUrl = DEFAULT_RPC, fetchImpl = null, timeoutMs = 9000, fixture = null } = {}) {
+  constructor({ mode = 'demo', rpcUrl = DEFAULT_RPC, fallbackRpcUrls = null, fetchImpl = null, timeoutMs = 9000, fixture = null } = {}) {
     this.mode = mode;
     this.rpcUrl = rpcUrl || DEFAULT_RPC;
+    this.rpcUrls = solanaRpcChain({ primary: this.rpcUrl, fallbacks: fallbackRpcUrls || DEFAULT_FALLBACK_RPCS });
     this.fetchImpl = fetchImpl ? ((...a) => fetchImpl(...a)) : ((...a) => fetch(...a));
     this.timeoutMs = timeoutMs;
     this.fixture = fixture;
@@ -24,10 +33,10 @@ export class SolanaClient {
   async rpc(method, params = []) {
     if (this.mode === 'demo') return this.demo(method, params);
     let last = null;
-    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-      this.calls += 1;
+    for (const endpoint of this.rpcUrls) {
       try {
-        const response = await this.fetchImpl(this.rpcUrl, {
+        this.calls += 1;
+        const response = await this.fetchImpl(endpoint, {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'user-agent': 'verity-diligence/1.0' },
           body: JSON.stringify({ jsonrpc: '2.0', id: this.calls, method, params }),
@@ -38,18 +47,12 @@ export class SolanaClient {
         try { body = JSON.parse(text); } catch { body = null; }
         if (!response.ok || body?.error) {
           const message = body?.error?.message || `HTTP ${response.status} ${text.slice(0, 160)}`;
-          last = { ok: false, status: response.status, method, provider: 'solana-rpc', endpoint: this.rpcUrl, fetched_at: new Date().toISOString(), error: String(message) };
-          const retryable = response.status === 429 || response.status >= 500 || body?.error?.code === -32005;
-          if (retryable && attempt < MAX_ATTEMPTS) {
-            await new Promise((resolve) => setTimeout(resolve, BASE_BACKOFF_MS * attempt));
-            continue;
-          }
-          break;
+          last = { ok: false, status: response.status, method, provider: 'solana-rpc', endpoint, fetched_at: new Date().toISOString(), error: String(message) };
+          continue;
         }
-        return { ok: true, status: response.status, method, provider: 'solana-rpc', endpoint: this.rpcUrl, fetched_at: new Date().toISOString(), result: body.result };
+        return { ok: true, status: response.status, method, provider: 'solana-rpc', endpoint, fetched_at: new Date().toISOString(), result: body.result };
       } catch (error) {
-        last = { ok: false, status: 0, method, provider: 'solana-rpc', endpoint: this.rpcUrl, fetched_at: new Date().toISOString(), error: error?.name === 'TimeoutError' ? 'RPC request timed out' : String(error?.message || error) };
-        if (attempt < MAX_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, BASE_BACKOFF_MS * attempt));
+        last = { ok: false, status: 0, method, provider: 'solana-rpc', endpoint, fetched_at: new Date().toISOString(), error: error?.name === 'TimeoutError' ? 'RPC request timed out' : String(error?.message || error) };
       }
     }
     this.lastError = last;

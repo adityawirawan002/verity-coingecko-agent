@@ -19,6 +19,7 @@ import { runDiligence, runScout, serializeMemo, loadFixture, AS_OF, AGENT_VERSIO
 import { verifyPolicyReceipt, policyMessage, buildMemoTransaction, RISK_PROFILES, MEMO_PROGRAM_ID, base58Encode } from './policy.mjs';
 import { generateKeyPairSync, sign as cryptoSign } from 'node:crypto';
 import { resolveMode, resolveKey, redact } from './coingecko.mjs';
+import { solanaRpcChain } from './solana.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -109,7 +110,8 @@ async function handleApi(req, res, url) {
         key_redaction: true,
       },
       solana: {
-        rpc: MODE === 'demo' ? 'fixture://solana/mainnet' : (process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'),
+        rpc: MODE === 'demo' ? 'fixture://solana/mainnet' : solanaRpcChain({ primary: process.env.SOLANA_RPC_URL })[0],
+        failover_rpcs: MODE === 'demo' ? [] : solanaRpcChain({ primary: process.env.SOLANA_RPC_URL }).slice(1),
         commitment: 'confirmed',
         methods: ['getAccountInfo', 'getTokenSupply', 'getTokenLargestAccounts', 'getLatestBlockhash', 'getSlot'],
       },

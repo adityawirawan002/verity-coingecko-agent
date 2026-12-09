@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
 import { generateKeyPairSync, sign as cryptoSign } from 'node:crypto';
 
 import { SourceLedger, ProvenanceError, auditGrounded, memoHash, sha256Hex, canonicalize } from '../src/provenance.mjs';
@@ -171,6 +172,90 @@ test('base58 round-trips Solana addresses and the memo transaction is unsigned',
 // ---------------------------------------------------------------------------
 // 4. HTTP surface
 // ---------------------------------------------------------------------------
+test('committed worker bundle is rebuilt from current sources and has no stale health config', async () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts.build, 'node scripts/build-worker.mjs');
+  const committed = fs.readFileSync(path.join(ROOT, 'dist/worker.mjs'), 'utf8');
+  const workerSource = path.join(ROOT, 'dist/worker.mjs');
+  const before = fs.statSync(workerSource).mtimeMs;
+  await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(ROOT, 'scripts/build-worker.mjs')], { cwd: ROOT, stdio: 'ignore' });
+    child.on('error', reject);
+    child.on('exit', (code) => code === 0 ? resolve() : reject(new Error('worker build failed')));
+  });
+  const rebuilt = fs.readFileSync(workerSource, 'utf8');
+  assert.equal(rebuilt, committed, 'dist/worker.mjs must be regenerated from current sources');
+  assert.ok(rebuilt.includes('solanaRpcChain({ primary: env.SOLANA_RPC_URL })'));
+  assert.ok(!rebuilt.includes("env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'"));
+});
+
+test('Cloudflare worker health reports the effective primary and fallback Solana RPC chain', async () => {
+  const build = await import('../scripts/build-worker.mjs');
+  assert.ok(build);
+  const workerSource = fs.readFileSync(path.join(ROOT, 'dist/worker.mjs'), 'utf8');
+  const workerModule = await import('data:text/javascript;base64,' + Buffer.from(workerSource).toString('base64'));
+  const request = new Request('https://verity.example/api/health?mode=live');
+  const response = await workerModule.default.fetch(request, {
+    SOLANA_RPC_URL: 'https://solana-rpc.publicnode.com',
+  }, {});
+  assert.equal(response.status, 200);
+  const health = await response.json();
+  assert.equal(health.solana.rpc, 'https://solana-rpc.publicnode.com');
+  assert.deepEqual(health.solana.failover_rpcs, [
+    'https://api.mainnet-beta.solana.com',
+    'https://solana.api.pocket.network',
+  ]);
+});
+
+test('live Solana RPC fails over per method when the primary RPC blocks or is rate-limited', async () => {
+  const JUP_LIVE = 'JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN';
+  const calls = [];
+  const primary = 'https://primary-rpc.example';
+  const fallback = 'https://api.mainnet-beta.solana.com';
+  const fetchImpl = async (url, init = {}) => {
+    const target = String(url);
+    const request = JSON.parse(init.body);
+    calls.push({ target, method: request.method });
+    if (target === primary) {
+      const message = request.method === 'getTokenSupply'
+        ? 'Indexed requests require a personal token'
+        : 'Request blocked';
+      return new Response(JSON.stringify({ error: { code: -32602, message } }), { status: 403, headers: { 'content-type': 'application/json' } });
+    }
+    if (target === fallback && request.method === 'getTokenSupply') {
+      return new Response(JSON.stringify({ result: { context: { slot: 479000000 }, value: { amount: '6861485377345128', decimals: 6, uiAmount: 6861485377.345128, uiAmountString: '6861485377.345128' } } }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    if (target === fallback && request.method === 'getTokenLargestAccounts') {
+      return new Response(JSON.stringify({ result: { context: { slot: 479000000 }, value: [
+        { address: '11111111111111111111111111111111', amount: '1000000000', decimals: 6, uiAmount: 1000, uiAmountString: '1000' },
+        { address: '11111111111111111111111111111112', amount: '900000000', decimals: 6, uiAmount: 900, uiAmountString: '900' },
+      ] } }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    throw new Error(`Unexpected RPC call ${target} ${request.method}`);
+  };
+  const sol = new SolanaClient({
+    mode: 'live',
+    rpcUrl: primary,
+    fallbackRpcUrls: [fallback],
+    fetchImpl,
+    timeoutMs: 1000,
+  });
+
+  const supply = await sol.getTokenSupply(JUP_LIVE);
+  const holders = await sol.getTokenLargestAccounts(JUP_LIVE);
+  assert.equal(supply.ok, true);
+  assert.equal(supply.endpoint, fallback);
+  assert.equal(supply.result.value.uiAmountString, '6861485377.345128');
+  assert.equal(holders.ok, true);
+  assert.equal(holders.endpoint, fallback);
+  assert.equal(holders.result.value.length, 2);
+  assert.deepEqual(calls.map((c) => c.method), ['getTokenSupply', 'getTokenSupply', 'getTokenLargestAccounts', 'getTokenLargestAccounts']);
+  assert.equal(calls[0].target, primary);
+  assert.equal(calls[1].target, fallback);
+  assert.equal(calls[2].target, primary);
+  assert.equal(calls[3].target, fallback);
+});
+
 test('HTTP API returns valid JSON and the UI serves real HTML', async (t) => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

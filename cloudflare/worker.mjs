@@ -64,7 +64,7 @@ function workerEnv(mode, env) {
     MODE: mode,
     COINGECKO_API_KEY: key,
     COINGECKO_PRO_API_KEY: key,
-    SOLANA_RPC_URL: env.SOLANA_RPC_URL || 'https://solana-rpc.publicnode.com',
+    SOLANA_RPC_URL: solanaRpcChain({ primary: env.SOLANA_RPC_URL })[0],
     HTTP_TIMEOUT_MS: String(env.HTTP_TIMEOUT_MS || 9000),
   };
 }
@@ -116,7 +116,8 @@ async function handleApi(request, url, env) {
         pro_endpoint: 'https://pro-api.coingecko.com/api/v3',
       },
       solana: {
-        rpc: mode === 'demo' ? 'fixture://solana/mainnet' : (env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'),
+        rpc: mode === 'demo' ? 'fixture://solana/mainnet' : solanaRpcChain({ primary: env.SOLANA_RPC_URL })[0],
+        failover_rpcs: mode === 'demo' ? [] : solanaRpcChain({ primary: env.SOLANA_RPC_URL }).slice(1),
         commitment: 'confirmed',
         methods: ['getAccountInfo', 'getTokenSupply', 'getTokenLargestAccounts', 'getLatestBlockhash', 'getSlot'],
       },

@@ -22,11 +22,10 @@ Built for the Superteam Earn **Long Tail: AI Agents with CoinGecko Data** hackat
 Requires **Node.js 22 or newer**. There are no dependencies and no build step.
 
 ```bash
-git clone <this repo>
+git clone https://github.com/adityawirawan002/verity-coingecko-agent.git
 cd verity-coingecko-agent
-npm install            # no-op: zero dependencies, but keeps the documented flow
 cp .env.example .env   # optional; MODE=demo is the default
-npm test               # 17 tests, node --test
+npm test               # zero runtime dependencies, node --test
 MODE=demo npm start    # http://127.0.0.1:4173 — fully offline, deterministic
 ```
 
@@ -45,6 +44,22 @@ MODE=live npm start
 ```
 
 A CoinGecko Analyst/Pro key is optional. With `COINGECKO_API_KEY` or `COINGECKO_PRO_API_KEY` set, requests go to `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key` header, including the onchain endpoints. Without a key, Verity uses `https://api.coingecko.com/api/v3` plus `https://api.geckoterminal.com/api/v2`. Either way, logs and error strings pass through a redactor and never contain the key.
+
+### Cloudflare Worker deploy
+
+`wrangler.toml` is committed, `main = dist/worker.mjs`, and the build script is zero-dependency. Never commit API keys or add them to `wrangler.toml`; use encrypted Worker secrets only.
+
+```bash
+npm test
+npm run build                  # writes dist/worker.mjs
+npx wrangler deploy
+
+# Optional encrypted secrets (never stored in the repo or shell history)
+# npx wrangler secret put COINGECKO_API_KEY
+# npx wrangler secret put SOLANA_RPC_URL
+```
+
+The live Worker probes one primary Solana RPC and then fails over per method through the deduplicated chain `[env.SOLANA_RPC_URL, https://api.mainnet-beta.solana.com, https://solana.api.pocket.network, https://solana-rpc.publicnode.com]`. `/api/health?mode=live` reports the actual effective primary endpoint and its failover list. Public RPCs may rate-limit indexed methods such as `getTokenLargestAccounts`; missing data is published as explicit `unavailable` provenance, never guessed.
 
 CLI memo (deterministic, prints the full JSON memo to stdout and the SHA-256 to stderr):
 
